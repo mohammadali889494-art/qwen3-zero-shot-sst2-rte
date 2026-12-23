@@ -11,28 +11,28 @@ The study compares Qwen3-0.6B and Qwen3-1.7B on the full SST-2 (872 items) and R
 | Path | Purpose |
 |---|---|
 | `slm_zero_shot_experiment.py` | Main experiment, including all 12 prompts and the parser. Needs a GPU. |
-| `analysis/analysis_accuracy_mcnemar_typology.py` | Accuracy, bootstrap intervals, majority-class tests, McNemar tests, failure types |
-| `analysis/analysis_prompts_length_efficiency.py` | Per-prompt results, length diagnostic, efficiency ratios |
-| `analysis/analyze_raw_outputs.py` | Parse-failure counts and accuracy on parseable outputs |
-| `analysis/complete_table_v.py` | Table V, with paired 95% intervals |
-| `analysis/make_figures.py` | Raw versus chat accuracy (Fig. 2) and a per-prompt plot |
-| `results/results_0.6B.json`, `results/results_1.7B.json` | Outputs for each model |
-| `results/all_raw_results.json` | Both models in one file |
-| `results/*.csv` | Summary tables |
+| `analysis_accuracy_mcnemar_typology.py` | Accuracy, bootstrap intervals, majority-class tests, McNemar tests, failure types |
+| `analysis_prompts_length_efficiency.py` | Per-prompt results, length diagnostic, efficiency ratios |
+| `analyze_raw_outputs.py` | Parse-failure counts and accuracy on parseable outputs |
+| `complete_table_v.py` | Table V, with paired 95% intervals |
+| `make_figures.py` | Raw versus chat accuracy (Fig. 2) and a per-prompt plot |
+| `results_0.6B.json`, `results_1.7B.json` | Outputs for each model |
+| `all_raw_results.json` | Both models in one file |
+| `*.csv` | Summary tables |
 
 In the JSON files, `idx` is the dataset item, `gold` the true label, `pred` the parsed label (`null` is a parse failure) and `raw` the generated text. The robustness blocks hold the parsed labels only.
 
 ## Repeat the analysis (no GPU)
 
-Run from the top folder.
+Run from the folder that holds these files.
 
 ```
 pip install -r requirements.txt
-python analysis/analysis_accuracy_mcnemar_typology.py
-python analysis/analysis_prompts_length_efficiency.py
-python analysis/analyze_raw_outputs.py --results_dir results
-python analysis/complete_table_v.py results/all_raw_results.json
-python analysis/make_figures.py
+python analysis_accuracy_mcnemar_typology.py
+python analysis_prompts_length_efficiency.py
+python analyze_raw_outputs.py --results_dir .
+python complete_table_v.py all_raw_results.json
+python make_figures.py
 ```
 
 ## Repeat the experiment (GPU)

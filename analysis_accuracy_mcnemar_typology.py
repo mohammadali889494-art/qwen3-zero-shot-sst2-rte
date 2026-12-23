@@ -3,7 +3,7 @@ from collections import Counter
 from statsmodels.stats.contingency_tables import mcnemar
 from statsmodels.stats.proportion import proportions_ztest
 from statsmodels.stats.multitest import multipletests
-A=json.load(open("results/all_raw_results.json"))
+A=json.load(open("all_raw_results.json"))
 S=["0.6B","1.7B"]
 def corr(x): return np.array([p==g for p,g in zip(x["pred"],x["gold"])])
 def boot(c,n=2000,seed=42):

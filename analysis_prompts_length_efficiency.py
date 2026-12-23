@@ -1,6 +1,6 @@
 import json, numpy as np, pandas as pd
 from collections import Counter
-A=json.load(open("results/all_raw_results.json"))
+A=json.load(open("all_raw_results.json"))
 S=["0.6B","1.7B"]
 NAMES={"sst2":{0:"neg",1:"pos"},"rte":{0:"ent",1:"not_ent"}}
 print("== per prompt: acc, fail rate, acc on parseable, predicted label distribution")

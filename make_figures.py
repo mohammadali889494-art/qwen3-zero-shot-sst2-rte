@@ -1,7 +1,7 @@
 import json, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family":"serif","font.size":8,"axes.spines.top":False,"axes.spines.right":False})
-A=json.load(open("results/all_raw_results.json"))
+A=json.load(open("all_raw_results.json"))
 B,O="#257de0","#f47230"; col={"0.6B":B,"1.7B":O}
 maj={"sst2":0.5092,"rte":0.5271}
 def corr(x): return np.array([p==g for p,g in zip(x["pred"],x["gold"])])
