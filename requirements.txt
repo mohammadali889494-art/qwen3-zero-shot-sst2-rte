@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+matplotlib
+openpyxl
+python-docx
+torch
+transformers
+accelerate
+bitsandbytes
